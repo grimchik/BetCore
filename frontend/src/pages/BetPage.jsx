@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { mockEvents } from "../data/mockEvents";
 import translations from "../i18n/translations";
 import { useI18n } from "../context/I18nContext";
@@ -7,12 +7,15 @@ import "./BetPage.css";
 
 export default function BetPage() {
     const { id } = useParams();
+    const [searchParams] = useSearchParams();
     const { lang } = useI18n();
 
     const event = mockEvents.find((m) => m.id === id) || mockEvents[0];
 
+    const initialOutcome = searchParams.get("type") || "home";
+
     const [stake, setStake] = useState(0);
-    const [selectedOutcome, setSelectedOutcome] = useState("home");
+    const [selectedOutcome, setSelectedOutcome] = useState(initialOutcome);
 
     const potentialWin = (stake * (event.odds[selectedOutcome] || 1)).toFixed(2);
 
@@ -32,12 +35,14 @@ export default function BetPage() {
                         {event.teams[0]} {event.odds.home}
                     </div>
 
-                    <div
-                        className={`bet-odds-btn ${selectedOutcome === "draw" ? "selected" : ""}`}
-                        onClick={() => setSelectedOutcome("draw")}
-                    >
-                        {translations[lang].draw} {event.odds.draw}
-                    </div>
+                    {event.odds.draw !== 0 && (
+                        <div
+                            className={`bet-odds-btn ${selectedOutcome === "draw" ? "selected" : ""}`}
+                            onClick={() => setSelectedOutcome("draw")}
+                        >
+                            {translations[lang].draw} {event.odds.draw}
+                        </div>
+                    )}
 
                     <div
                         className={`bet-odds-btn ${selectedOutcome === "away" ? "selected" : ""}`}
@@ -51,10 +56,37 @@ export default function BetPage() {
             <div className="bet-card">
                 <label className="bet-label">{translations[lang].stake}</label>
                 <input
-                    type="number"
+                    type="text"
                     value={stake}
-                    onChange={(e) => setStake(Number(e.target.value))}
+                    onChange={(e) => {
+                        let value = e.target.value;
+
+                        value = value.replace(",", ".");
+
+                        if (!/^\d*\.?\d*$/.test(value)) return;
+
+                        if ((value.match(/\./g) || []).length > 1) return;
+
+                        if (value.includes(".")) {
+                            const [intPart, decPart] = value.split(".");
+                            if (decPart.length > 2) return;
+                        }
+
+                        if (value.startsWith("0") && value.length > 1 && !value.startsWith("0.")) {
+                            value = value.replace(/^0+/, "");
+                        }
+
+                        if (value !== "" && !value.endsWith(".")) {
+                            let num = Number(value);
+                            if (num > 100) value = "100";
+                            if (num < 0) value = "0";
+                        }
+
+                        setStake(value);
+                    }}
                     className="bet-input"
+                    inputMode="decimal"
+                    placeholder="0.00 - 100.00"
                 />
             </div>
 
@@ -67,10 +99,6 @@ export default function BetPage() {
                 <button className="bet-confirm-btn">
                     {translations[lang].confirm}
                 </button>
-            </div>
-
-            <div className="bet-card bet-info">
-                ⚠️ Minimum: 1, Maximum: 10000
             </div>
         </div>
     );

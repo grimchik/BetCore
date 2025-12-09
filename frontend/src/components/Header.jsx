@@ -14,7 +14,7 @@ export default function Header() {
             <nav>
                 <div className="nav-links">
                     <Link to="/">{translations[lang].home}</Link>
-                    <Link to="/profile">{translations[lang].settings}</Link>
+                    <Link to="/profile">{translations[lang].profile}</Link>
                 </div>
 
                 <div className="nav-actions">

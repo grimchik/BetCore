@@ -2,7 +2,6 @@ import { useState } from "react";
 import { mockEvents } from "../data/mockEvents";
 import EventCard from "../components/EventCard";
 import SportFilter from "../components/SportFilter";
-import translations from "../i18n/translations";
 import { useI18n } from "../context/I18nContext";
 
 
