@@ -1,0 +1,115 @@
+.bet-page {
+    padding: 270px;
+    width: 70vw;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.bet-card {
+    background-color: #1f1f1f;
+    color: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.bet-card:hover {
+    background-color: #2a2a2a;
+    box-shadow: 0 4px 12px rgba(255, 202, 21, 0.4);
+    color: #facc15;
+}
+
+.bet-event-teams {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.bet-event-teams span {
+    color: #888;
+}
+
+.bet-odds-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.bet-odds-btn {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    background-color: #222;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+}
+
+.bet-odds-btn:hover {
+    background-color: #333;
+    box-shadow: 0 0 8px rgba(255, 202, 21, 0.5);
+    color: #facc15;
+}
+
+.bet-odds-btn.selected {
+    background-color: #facc15;
+    color: #000;
+    font-weight: 700;
+}
+
+.bet-label {
+    margin-bottom: 8px;
+    display: block;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.bet-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background: #222;
+    color: #fff;
+    border: none;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.bet-confirm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bet-potential {
+    font-size: 18px;
+}
+
+.bet-potential-value {
+    color: #facc15;
+    font-weight: 700;
+    font-size: 22px;
+}
+
+.bet-confirm-btn {
+    padding: 12px 24px;
+    background-color: #facc15;
+    color: #000;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.bet-confirm-btn:hover {
+    background-color: #eab308;
+}
+
+.bet-info {
+    text-align: center;
+    color: #bbb;
+    font-size: 14px;
+}

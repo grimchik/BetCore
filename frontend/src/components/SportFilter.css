@@ -1,0 +1,105 @@
+.sport-filter {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 0;
+}
+
+.sport-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100px;
+    height: 32px;
+    border-radius: 16px;
+    border: none;
+    background-color: #111;
+    color: #fff;
+    cursor: pointer;
+}
+
+.sport-button .sport-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.sport-button.active {
+    background-color: #facc15;
+    color: #000;
+}
+
+.sport-button.active .sport-icon {
+    filter: none;
+}
+
+.sport-label {
+    font-size: 12px;
+}
+
+.sport-filter-container {
+    position: fixed;
+    width: 99vw;
+    max-width: 100%;
+    background-color: #111;
+    border-radius: 24px;
+    padding: 1px 7px;
+    box-sizing: border-box;
+    align-items: center;
+    z-index: 1000;
+    top: 100px;
+}
+
+.sport-filter {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.sport-button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 0;
+    border-radius: 16px;
+    border: none;
+    background-color: #222;
+    color: #fff;
+    cursor: pointer;
+}
+
+.sport-button .sport-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.sport-button.active {
+    background-color: #facc15;
+    color: #000;
+}
+
+.sport-button.active .sport-icon {
+    filter: none;
+}
+
+.sport-label {
+    font-size: 12px;
+}
+
+.sport-filter-title {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    background: linear-gradient(45deg, #facc15, #ff6a00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

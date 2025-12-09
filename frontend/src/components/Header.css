@@ -1,0 +1,113 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #000;
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+}
+
+.header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.header .logo .logo-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    transform: scale(2.25);
+    margin-left: 22px;
+}
+
+.header .logo .logo-text {
+    font-size: 20px;
+    font-weight: 600;
+    display: none;
+}
+
+@media(min-width: 768px) {
+    .header .logo .logo-text {
+        display: block;
+    }
+}
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.header nav .nav-links {
+    display: none;
+    gap: 12px;
+}
+
+@media(min-width: 640px) {
+    .header nav .nav-links {
+        display: flex;
+    }
+}
+
+.header nav .nav-links a {
+    text-decoration: none;
+    color: inherit;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.header nav .nav-links a:hover {
+    text-decoration: underline;
+}
+
+.header nav .nav-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.header nav .nav-actions button.lang-toggle {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: #111;
+    border: 1px solid #facc15;
+    color: #facc15;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.header nav .nav-actions button.lang-toggle:hover {
+    background-color: #facc15;
+    color: #000;
+}
+
+.header nav .nav-actions a.login {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: #facc15;
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.header nav .nav-actions a.login:hover {
+    background-color: #eab308;
+}
+
+body {
+    padding-top: 72px;
+}

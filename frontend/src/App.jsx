@@ -1,35 +1,29 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { I18nContext } from "./context/I18nContext";
+import Header from "./components/Header";
+import HomePage from "./pages/HomePage";
+import EventPage from "./pages/EventPage";
+import ProfilePage from "./pages/ProfilePage";
+import BetPage from "./pages/BetPage";
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+export default function App() {
+    const [lang, setLang] = useState("ru");
+    return (
+        <I18nContext.Provider value={{ lang, setLang }}>
+            <div className="min-h-screen bg-black text-white">
+                <Router>
+                    <Header />
+                    <main className="max-w-6xl mx-auto">
+                        <Routes>
+                            <Route path="/" element={<HomePage />} />
+                            <Route path="/event/:id" element={<EventPage />} />
+                            <Route path="/profile" element={<ProfilePage />} />
+                            <Route path="/bet/:id" element={<BetPage />} />
+                        </Routes>
+                    </main>
+                </Router>
+            </div>
+        </I18nContext.Provider>
+    );
 }
-
-export default App
