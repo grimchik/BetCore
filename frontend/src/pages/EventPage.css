@@ -1,0 +1,124 @@
+.event-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #1f1f1f;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 10px 150px 10px 240px;
+    width: 70vw;
+    transition: box-shadow 0.2s, background-color 0.2s, color 0.2s;
+    color: #fff;
+}
+
+.event-card:hover {
+    box-shadow: 0 4px 12px rgba(255, 202, 21, 0.4);
+    background-color: #2a2a2a;
+    color: #facc15;
+}
+
+.event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 20px;
+}
+
+.event-teams {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.event-teams span {
+    color: #888;
+    margin: 0 4px;
+}
+
+.event-time-venue {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.odds-container {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.odds-box {
+    flex: 1;
+    background-color: #222;
+    border-radius: 8px;
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+    color: #fff;
+    text-align: center;
+}
+
+.odds-box:hover {
+    background-color: #333;
+    box-shadow: 0 0 8px rgba(255, 202, 21, 0.5);
+    color: #facc15;
+}
+
+.odds-value {
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.odds-label {
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.details-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.make-bet-button {
+    background-color: #facc15;
+    color: #000;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 12px;
+    padding: 16px 0;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.make-bet-button:hover {
+    background-color: #ffb800;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+}
+
+.form-dot {
+    display: inline-block;
+    font-weight: bold;
+    padding: 4px 6px;
+    border-radius: 4px;
+    color: #000;
+}
+
+.W {
+    background-color: #22c55e;
+}
+
+.D {
+    background-color: #facc15;
+}
+
+.L {
+    background-color: #ef4444;
+}
