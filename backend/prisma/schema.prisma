@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  outputFormat = "commonjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model bets {
+  id            Int            @id @default(autoincrement())
+  user_id       Int?
+  event_id      Int?
+  outcome       String?        @db.VarChar(255)
+  amount        Decimal?       @db.Decimal(18, 2)
+  potential_win Decimal?       @db.Decimal(18, 2)
+  status        bet_status?
+  created_at    DateTime?      @default(now()) @db.Timestamp(6)
+  events        events?        @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  users         users?         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  transactions  transactions[]
+}
+
+model events {
+  id                         Int           @id @default(autoincrement())
+  league                     String        @db.VarChar(255)
+  team_a                     Int?
+  team_b                     Int?
+  start_date                 DateTime?     @db.Timestamp(6)
+  status                     event_status?
+  result                     event_result?
+  odds_team_a_win            Decimal?      @db.Decimal(10, 2)
+  odds_team_b_win            Decimal?      @db.Decimal(10, 2)
+  odds_draw                  Decimal?      @db.Decimal(10, 2)
+  bets                       bets[]
+  teams_events_team_aToteams teams?        @relation("events_team_aToteams", fields: [team_a], references: [id], onDelete: Cascade)
+  teams_events_team_bToteams teams?        @relation("events_team_bToteams", fields: [team_b], references: [id], onDelete: Cascade)
+}
+
+model teams {
+  id                          Int      @id @default(autoincrement())
+  name                        String   @db.VarChar(255)
+  sport_type                  String   @db.VarChar(255)
+  logo                        String?  @db.VarChar(500)
+  country                     String   @db.VarChar(200)
+  stats                       String?
+  events_events_team_aToteams events[] @relation("events_team_aToteams")
+  events_events_team_bToteams events[] @relation("events_team_bToteams")
+}
+
+model transactions {
+  id      Int                 @id @default(autoincrement())
+  user_id Int?
+  amount  Decimal?            @db.Decimal(18, 2)
+  status  transaction_status?
+  date    DateTime?           @db.Timestamp(6)
+  bet_id  Int?
+  bets    bets?               @relation(fields: [bet_id], references: [id], onDelete: Cascade)
+  users   users?              @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model users {
+  id            Int            @id @default(autoincrement())
+  name          String         @db.VarChar(255)
+  email         String         @unique @db.VarChar(255)
+  password_hash String         @db.VarChar(300)
+  balance       Decimal?       @default(0) @db.Decimal(18, 2)
+  currency      String?        @db.VarChar(20)
+  role          String         @db.VarChar(10)
+  wallet_id     BigInt?
+  bets          bets[]
+  transactions  transactions[]
+}
+
+enum bet_status {
+  PENDING
+  WON
+  LOST
+  CANCELLED
+}
+
+enum event_result {
+  TEAM_A_WIN
+  TEAM_B_WIN
+  DRAW
+}
+
+enum event_status {
+  UPCOMING
+  LIVE
+  FINISHED
+}
+
+enum transaction_status {
+  PENDING
+  COMPLETED
+  FAILED
+}
