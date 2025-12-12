@@ -1,0 +1,19 @@
+{
+  "name": "betcore-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run --network localhost scripts/deploy.js"
+  },
+  "devDependencies": {
+    "@nomiclabs/hardhat-ethers": "^2.2.4",
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "chai": "^4.3.7",
+    "ethers": "^6.0.0",
+    "hardhat": "^2.16.0",
+    "@openzeppelin/contracts": "^4.9.3",
+    "dotenv": "^16.0.3"
+  }
+}
