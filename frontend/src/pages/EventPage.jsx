@@ -1,14 +1,20 @@
-import {useParams, useNavigate} from "react-router-dom";
-import {mockEvents} from "../data/mockEvents";
+import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import translations from "../i18n/translations";
-import {useI18n} from "../context/I18nContext";
+import { useI18n } from "../context/I18nContext";
 import "./EventPage.css";
 
 export default function EventPage() {
-    const {id} = useParams();
-    const event = mockEvents.find((m) => m.id === id) || mockEvents[0];
+    const { id } = useParams();
+    const [event, setEvent] = useState(null);
     const navigate = useNavigate();
-    const {lang} = useI18n();
+    const { lang } = useI18n();
+
+    useEffect(() => {
+        fetch(`http://localhost:3000/api/v1/bets/event/${id}/odds`)
+            .then(res => res.json())
+            .then(data => setEvent(data));
+    }, [id]);
 
     const renderForm = (formString) =>
         formString.split("").map((char, index) => (
@@ -17,7 +23,12 @@ export default function EventPage() {
             </span>
         ));
 
-    const goToBet = (type) => navigate(`/bet/${event.id}?type=${type}`);
+    const goToBet = (type) => {
+        if (!event) return;
+        navigate(`/bet/${event.id}?type=${type}`);
+    };
+
+    if (!event) return <div className="p-6">Loading...</div>;
 
     return (
         <div className="event-card">
@@ -60,8 +71,8 @@ export default function EventPage() {
 
                 <div>
                     <p className="odds-label">Form:</p>
-                    <p className="form-row">{event.teams[0]}: {renderForm("WWDLW")}</p>
-                    <p className="form-row">{event.teams[1]}: {renderForm("LWDWW")}</p>
+                    <p className="form-row">{event.teams[0]}: {renderForm(event.form.team1)}</p>
+                    <p className="form-row">{event.teams[1]}: {renderForm(event.form.team2)}</p>
                 </div>
             </div>
 

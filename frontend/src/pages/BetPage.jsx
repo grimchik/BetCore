@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
-import { mockEvents } from "../data/mockEvents";
+import { useState, useEffect } from "react";
+import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 import translations from "../i18n/translations";
 import { useI18n } from "../context/I18nContext";
 import "./BetPage.css";
@@ -9,15 +8,48 @@ export default function BetPage() {
     const { id } = useParams();
     const [searchParams] = useSearchParams();
     const { lang } = useI18n();
+    const navigate = useNavigate();
 
-    const event = mockEvents.find((m) => m.id === id) || mockEvents[0];
-
+    const [event, setEvent] = useState(null);
     const initialOutcome = searchParams.get("type") || "home";
-
-    const [stake, setStake] = useState(0);
+    const [stake, setStake] = useState("");
     const [selectedOutcome, setSelectedOutcome] = useState(initialOutcome);
 
-    const potentialWin = (stake * (event.odds[selectedOutcome] || 1)).toFixed(2);
+    const userId = localStorage.getItem("userId");
+
+    useEffect(() => {
+        fetch(`http://localhost:3000/api/v1/bets/event/${id}/odds`)
+            .then(res => res.json())
+            .then(data => setEvent(data));
+    }, [id]);
+
+    if (!event) return <div className="p-6">Loading...</div>;
+
+    const potentialWin = (Number(stake || 0) * (event.odds[selectedOutcome] || 1)).toFixed(2);
+
+    const confirmBet = () => {
+        if (!stake || Number(stake) <= 0) return;
+
+        const body = {
+            eventId: event.id,
+            outcome: selectedOutcome,
+            amount: Number(stake)
+        };
+
+        fetch("http://localhost:3000/api/v1/bets/create", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ ...body, userId: Number(userId) })
+        })
+            .then(res => res.json())
+            .then(data => {
+                alert("Bet placed successfully!");
+                navigate("/profile");
+            })
+            .catch(err => console.error(err));
+    };
 
     return (
         <div className="bet-page">
@@ -59,29 +91,21 @@ export default function BetPage() {
                     type="text"
                     value={stake}
                     onChange={(e) => {
-                        let value = e.target.value;
-
-                        value = value.replace(",", ".");
-
+                        let value = e.target.value.replace(",", ".");
                         if (!/^\d*\.?\d*$/.test(value)) return;
-
                         if ((value.match(/\./g) || []).length > 1) return;
-
                         if (value.includes(".")) {
-                            const [intPart, decPart] = value.split(".");
+                            const [_, decPart] = value.split(".");
                             if (decPart.length > 2) return;
                         }
-
                         if (value.startsWith("0") && value.length > 1 && !value.startsWith("0.")) {
                             value = value.replace(/^0+/, "");
                         }
-
                         if (value !== "" && !value.endsWith(".")) {
                             let num = Number(value);
                             if (num > 100) value = "100";
                             if (num < 0) value = "0";
                         }
-
                         setStake(value);
                     }}
                     className="bet-input"
@@ -96,7 +120,7 @@ export default function BetPage() {
                     <span className="bet-potential-value">{potentialWin}</span>
                 </div>
 
-                <button className="bet-confirm-btn">
+                <button className="bet-confirm-btn" onClick={confirmBet}>
                     {translations[lang].confirm}
                 </button>
             </div>
