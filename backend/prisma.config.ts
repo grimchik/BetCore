@@ -9,6 +9,6 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: env("DATABASE_URL"),
+    url: "postgresql://nest:nestpassword@localhost:5432/nestdb?schema=publi",
   },
 });

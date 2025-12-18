@@ -6,6 +6,7 @@ import {
   Body,
   UseGuards,
   Request,
+  ParseIntPipe
 } from '@nestjs/common';
 import { AppService } from './app.service';
 
@@ -13,14 +14,14 @@ import { AppService } from './app.service';
 export class BetCoreController {
   constructor(private readonly service: AppService) {}
 
-  @Get('profile')
-  getProfile(@Request() req) {
-    return this.service.getProfile(req.user.id);
+  @Get('profile/:id')
+  getProfile(@Param("id", ParseIntPipe) id: number) {
+    return this.service.getProfile(id);
   }
 
-  @Get('profile/bets')
-  getUserBets(@Request() req) {
-    return this.service.getUserBets(req.user.id);
+  @Get('profile/:id/bets')
+  getUserBets(@Param("id", ParseIntPipe) id: number) {
+    return this.service.getUserBets(id);
   }
 
   @Get('events/active')
@@ -53,8 +54,12 @@ export class BetCoreController {
     return this.service.getBalance(id);
   }
 
-  @Post('bets/create')
-  createBet(@Request() req, @Body() body) {
-    return this.service.createBet(req.user.id, body);
-  }
+  @Post('bets/create/:userWallet') // Лучше использовать wallet address для поиска юзера
+createBet(
+  @Param('userWallet') userWallet: string, // Или id, если у вас юзер залогинен
+  @Body() body: any
+) {
+  // body теперь содержит { eventId, amount, outcome, signature }
+  return this.service.createBet(userWallet, body);
+}
 }

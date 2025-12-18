@@ -20,6 +20,7 @@ model bets {
   events        events?        @relation(fields: [event_id], references: [id], onDelete: Cascade)
   users         users?         @relation(fields: [user_id], references: [id], onDelete: Cascade)
   transactions  transactions[]
+  solana_bet   String
 }
 
 model events {
@@ -58,6 +59,8 @@ model transactions {
   bet_id  Int?
   bets    bets?               @relation(fields: [bet_id], references: [id], onDelete: Cascade)
   users   users?              @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  solana_tx_hash String? @db.VarChar(100)
+  type           String
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -69,7 +72,7 @@ model users {
   balance       Decimal?       @default(0) @db.Decimal(18, 2)
   currency      String?        @db.VarChar(20)
   role          String         @db.VarChar(10)
-  wallet_id     BigInt?
+  wallet_address String? @db.VarChar(44)
   bets          bets[]
   transactions  transactions[]
 }
