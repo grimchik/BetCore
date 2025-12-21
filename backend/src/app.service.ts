@@ -43,7 +43,7 @@ export class AppService {
 
   async getUpcomingEvents() {
     return this.prisma.events.findMany({
-      where: { status: 'UPCOMING' },
+      where: { status: 'LIVE' },
       include: {
         teams_events_team_aToteams: true,
         teams_events_team_bToteams: true,
