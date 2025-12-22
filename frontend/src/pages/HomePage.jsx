@@ -25,12 +25,14 @@ export default function HomePage() {
 
                 const allEvents = data.flat();
 
-                const formattedData = allEvents.map((event, index) => ({
+                const formattedData = allEvents
+                .filter(event => event !== null && event !== undefined) 
+                .map((event, index) => ({
                     ...event,
                     _key: `${event.id}-${index}`,
                     sport: event.teams_events_team_aToteams?.sport_type ?? "Football",
-                    team1Name: event.teams_events_team_aToteams?.name ?? "",
-                    team2Name: event.teams_events_team_bToteams?.name ?? ""
+                    team1Name: event.teams_events_team_aToteams?.name ?? "Team A",
+                    team2Name: event.teams_events_team_bToteams?.name ?? "Team B"
                 }));
 
                 setEvents(formattedData);

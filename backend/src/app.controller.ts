@@ -54,12 +54,11 @@ export class BetCoreController {
     return this.service.getBalance(id);
   }
 
-  @Post('bets/create/:userWallet') // Лучше использовать wallet address для поиска юзера
-createBet(
-  @Param('userWallet') userWallet: string, // Или id, если у вас юзер залогинен
-  @Body() body: any
-) {
-  // body теперь содержит { eventId, amount, outcome, signature }
-  return this.service.createBet(userWallet, body);
-}
+  @Post('bets/create/:userWallet')
+  createBet(
+    @Param('userWallet') userWallet: string, 
+    @Body() body: any
+  ) {
+    return this.service.createBet(userWallet, body);
+  }
 }

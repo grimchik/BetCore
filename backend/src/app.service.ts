@@ -43,7 +43,7 @@ export class AppService {
 
   async getUpcomingEvents() {
     return this.prisma.events.findMany({
-      where: { status: 'LIVE' },
+      where: { status: 'UPCOMING' },
       include: {
         teams_events_team_aToteams: true,
         teams_events_team_bToteams: true,
@@ -129,20 +129,12 @@ export class AppService {
     throw new BadRequestException('Missing required fields');
   }
 
-  // 1. Находим пользователя по кошельку
-  // (Предполагаем, что юзер уже есть в БД. Если нет - создайте или киньте ошибку)
   const user = await this.prisma.users.findFirst({
     where: { wallet_address: userWallet },
   });
   
   if (!user) throw new NotFoundException('User not found');
-
-  // 2. Валидацию баланса можно убрать или оставить как "double check", 
-  // но реальный баланс уже списался в блокчейне.
-  
-  // 3. Сохраняем ставку в БД
   return this.prisma.$transaction(async (tx) => {
-    // Обновляем баланс в локальной базе (для красоты UI)
     await tx.users.update({
       where: { id: user.id },
       data: {
@@ -150,7 +142,6 @@ export class AppService {
       },
     });
 
-    // Создаем запись ставки
     const bet = await tx.bets.create({
       data: {
         user_id: user.id,

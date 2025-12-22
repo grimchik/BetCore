@@ -13,6 +13,13 @@ export default function EventCard({ event }) {
         navigate(`/bet/${event.id}?type=${type}`);
     };
 
+    // ✅ КЛЮЧЕВОЙ ФИКС
+    const odds = event.odds ?? {
+        home: event.odds_team_a_win,
+        draw: event.odds_draw,
+        away: event.odds_team_b_win,
+    };
+
     return (
         <Link to={`/event/${event.id}`} className="event-card">
 
@@ -22,43 +29,29 @@ export default function EventCard({ event }) {
                 </div>
 
                 <div className="event-teams">
-                    {event.teams[0]} <span>vs</span> {event.teams[1]}
-                    <Link
-                        to={`/event/${event.id}`}
-                        className="team-stats"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        {translations[lang].teamStats}
-                        <img src="/images/stats-icon.png" alt="Stats" className="team-stats-icon" />
-                    </Link>
+                    {event.teams_events_team_aToteams?.name}
+                    <span> vs </span>
+                    {event.teams_events_team_bToteams?.name}
                 </div>
             </div>
 
+            {/* 🔽 ВТОРОЙ БЛОК — теперь БЕЗ ПАДЕНИЯ */}
             <div className="odds-container">
 
-                <div
-                    className="odds-box"
-                    onClick={(e) => goToBet(e, "home")}
-                >
-                    <div className="odds-value">{event.odds.home}</div>
+                <div className="odds-box" onClick={(e) => goToBet(e, "home")}>
+                    <div className="odds-value">{odds.home}</div>
                     <div className="odds-label">{translations[lang].homeWin}</div>
                 </div>
 
-                {event.odds.draw > 0 && (
-                    <div
-                        className="odds-box"
-                        onClick={(e) => goToBet(e, "draw")}
-                    >
-                        <div className="odds-value">{event.odds.draw}</div>
+                {Number(odds.draw) > 0 && (
+                    <div className="odds-box" onClick={(e) => goToBet(e, "draw")}>
+                        <div className="odds-value">{odds.draw}</div>
                         <div className="odds-label">{translations[lang].draw}</div>
                     </div>
                 )}
 
-                <div
-                    className="odds-box"
-                    onClick={(e) => goToBet(e, "away")}
-                >
-                    <div className="odds-value">{event.odds.away}</div>
+                <div className="odds-box" onClick={(e) => goToBet(e, "away")}>
+                    <div className="odds-value">{odds.away}</div>
                     <div className="odds-label">{translations[lang].awayWin}</div>
                 </div>
 

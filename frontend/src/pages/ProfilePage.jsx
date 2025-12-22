@@ -14,11 +14,11 @@ export default function ProfilePage() {
     useEffect(() => {
         if (!userId) return;
 
-        fetch(`http://localhost:3000/api/v1/profile/${userId}/balance`)
+        fetch(`http://localhost:3000/api/v1/betCore/profile/${userId}/balance`)
             .then(res => res.json())
             .then(data => setBalance(data.balance));
 
-        fetch(`http://localhost:3000/api/v1/profile/${userId}/bets`)
+        fetch(`http://localhost:3000/api/v1/betCore/profile/${userId}/bets`)
             .then(res => res.json())
             .then(data => setHistory(data));
     }, [userId]);
